@@ -86,6 +86,9 @@ struct StoreTests {
         ("", nil),
         ("   ", nil),
         (nil, nil),
+        ("example.com/garage", nil),
+        (" example.com/garage ", nil),
+        ("example.com/garage door", "example.com/garage door"),
     ] as [(String?, String?)])
     func updateSubscriptionNormalizesDisplayName(input: String?, want: String?) {
         let subscription = store.saveSubscription(baseUrl: "https://example.com", topic: "garage")

@@ -135,7 +135,7 @@ class Store: ObservableObject {
         let trimmed = displayName?.trimmingCharacters(in: .whitespacesAndNewlines)
         context.performAndWait {
             do {
-                if let trimmed = trimmed, !trimmed.isEmpty {
+                if let trimmed = trimmed, !trimmed.isEmpty, trimmed != subscription.defaultDisplayName() {
                     subscription.customDisplayName = String(trimmed.prefix(64))
                 } else {
                     subscription.customDisplayName = nil

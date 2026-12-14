@@ -72,7 +72,7 @@ struct NotificationListView: View {
                             editButton
                         }
                         Button("Rename") {
-                            self.newDisplayName = subscription.customDisplayName ?? ""
+                            self.newDisplayName = subscription.displayName()
                             self.showingRenameSheet = true
                         }
                         criticalAlertsMenu
@@ -175,10 +175,10 @@ struct NotificationListView: View {
                 Form {
                     Section(
                         header: Text("Display name"),
-                        footer: Text("Leave empty to show the default topic URL.")
+                        footer: Text("Clear the name to show the default topic URL.")
                     ) {
                         TextField(
-                            topicShortUrl(baseUrl: subscription.baseUrl ?? "", topic: subscription.topic ?? ""),
+                            subscription.defaultDisplayName(),
                             text: $newDisplayName
                         )
                         .autocapitalization(.none)
