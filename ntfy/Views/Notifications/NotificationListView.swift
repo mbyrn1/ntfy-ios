@@ -177,12 +177,10 @@ struct NotificationListView: View {
                         header: Text("Display name"),
                         footer: Text("Clear the name to show the default topic URL.")
                     ) {
-                        TextField(
-                            subscription.defaultDisplayName(),
+                        ClearableTextField(
+                            placeholder: subscription.defaultDisplayName(),
                             text: $newDisplayName
                         )
-                        .autocapitalization(.none)
-                        .disableAutocorrection(true)
                     }
                 }
                 .navigationTitle("Rename")
@@ -345,6 +343,32 @@ struct NotificationListView: View {
         }
     }
     
+}
+
+// SwiftUI's TextField has no clear button, so this mirrors UITextField's .whileEditing one
+private struct ClearableTextField: View {
+    let placeholder: String
+    @Binding var text: String
+    @FocusState private var isFocused: Bool
+
+    var body: some View {
+        HStack {
+            TextField(placeholder, text: $text)
+                .autocapitalization(.none)
+                .disableAutocorrection(true)
+                .focused($isFocused)
+            if isFocused && !text.isEmpty {
+                Button {
+                    text = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundColor(Color(.tertiaryLabel))
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel("Clear text")
+            }
+        }
+    }
 }
 
 struct NotificationListView_Previews: PreviewProvider {
